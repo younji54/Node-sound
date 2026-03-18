@@ -6,6 +6,7 @@ import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
+import { Request, Response, NextFunction } from "express";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise((resolve) => {
@@ -31,7 +32,7 @@ async function startServer() {
   const server = createServer(app);
 
   // Enable CORS for all routes - reflect the request origin to support credentials
-  app.use((req, res, next) => {
+ app.use((req: Request, res: Response, next: NextFunction) => {
     const origin = req.headers.origin;
     if (origin) {
       res.header("Access-Control-Allow-Origin", origin);
@@ -50,6 +51,23 @@ async function startServer() {
     }
     next();
   });
+
+  app.use((req: Request, res: Response, next: NextFunction) => {
+  const ip = req.ip || req.connection.remoteAddress;
+
+  if (
+    !ip ||
+    !(
+      ip.includes("192.168.35.") ||
+      ip.includes("192.168.0.") ||
+      ip.includes("192.168.1.")
+    )
+  ) {
+    return res.status(403).send("경기장 Wi-Fi에서만 사용 가능합니다.");
+  }
+
+  next();
+ });
 
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));

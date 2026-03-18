@@ -3,6 +3,17 @@
     "name": "AI Baseball Companion",
     "slug": "ai-baseball-companion",
     "version": "1.0.0",
-    "icon": "./assets/images/icon.png"
+    "icon": "./assets/images/icon.png",
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png"
+      }
+    },
+    "splash": {
+      "image": "./assets/images/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    }
   }
 }
